@@ -12,34 +12,34 @@ export class Fraction {
     this.denominator = denominator;
   }
 
-  public add(other: Fraction) {
+  public static add(main: Fraction, other: Fraction) {
     const newNumerator =
-      this.numerator * other.denominator + other.numerator * this.denominator;
-    const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+      main.numerator * other.denominator + other.numerator * main.denominator;
+    const newDenominator = main.denominator * other.denominator;
+    main.numerator = newNumerator;
+    main.denominator = newDenominator;
   }
 
-  public subtract(other: Fraction) {
+  public static subtract(main: Fraction, other: Fraction) {
     const newNumerator =
-      this.numerator * other.denominator - other.numerator * this.denominator;
-    const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+      main.numerator * other.denominator - other.numerator * main.denominator;
+    const newDenominator = main.denominator * other.denominator;
+    main.numerator = newNumerator;
+    main.denominator = newDenominator;
   }
 
-  public multiply(other: Fraction) {
-    const newNumerator = this.numerator * other.numerator;
-    const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+  public static multiply(main: Fraction, other: Fraction) {
+    const newNumerator = main.numerator * other.numerator;
+    const newDenominator = main.denominator * other.denominator;
+    main.numerator = newNumerator;
+    main.denominator = newDenominator;
   }
 
-  public divide(other: Fraction) {
-    const newNumerator = this.numerator * other.denominator;
-    const newDenominator = this.denominator * other.numerator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+  public static divide(main: Fraction, other: Fraction) {
+    const newNumerator = main.numerator * other.denominator;
+    const newDenominator = main.denominator * other.numerator;
+    main.numerator = newNumerator;
+    main.denominator = newDenominator;
   }
 
   public toFloat(precision: number): number {

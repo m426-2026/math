@@ -29,7 +29,7 @@ Deno.test("1/3 + 2/6 = 2/3 is roughly 0.67", () => {
   const right = new Fraction(2, 6);
 
   // Act
-  left.add(right);
+  Fraction.add(left, right);
 
   // Assert
   assertAlmostEquals(left.toFloat(0.01), 0.67);
@@ -41,7 +41,7 @@ Deno.test("1/2 - 1/4 = 1/4 is roughly 0.25", () => {
   const right = new Fraction(1, 4);
 
   // Act
-  left.subtract(right);
+  Fraction.subtract(left, right);
 
   // Assert
   assertAlmostEquals(left.toFloat(0.01), 0.25);
@@ -53,7 +53,7 @@ Deno.test("1/2 * 2/3 = 1/3 is roughly 0.33", () => {
   const right = new Fraction(2, 3);
 
   // Act
-  left.multiply(right);
+  Fraction.multiply(left,right);
 
   // Assert
   assertAlmostEquals(left.toFloat(0.01), 0.33);
@@ -65,7 +65,7 @@ Deno.test("1/2 : 2/3 = 3/4 is roughly 0.75", () => {
   const right = new Fraction(2, 3);
 
   // Act
-  left.divide(right);
+  Fraction.divide(left, right);
 
   // Assert
   assertAlmostEquals(left.toFloat(0.01), 0.75);
