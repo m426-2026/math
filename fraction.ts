@@ -1,10 +1,16 @@
 import { roundTo } from "./utils.ts";
 
 export class Fraction {
+  private denominator: number;
   constructor(
     private numerator: number,
-    private denominator: number,
-  ) {}
+    denominator: number,
+  ) {
+    if (denominator === 0) {
+      throw new Error("denominator cannot be zero");
+    }
+    this.denominator = denominator;
+  }
 
   public add(other: Fraction) {
     const newNumerator =
