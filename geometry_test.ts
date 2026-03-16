@@ -1,5 +1,5 @@
 import { assertAlmostEquals } from "@std/assert";
-import { Circle, Point2D } from "./geometry.ts";
+import { Circle, Point2D, Rectangle } from "./geometry.ts";
 
 Deno.test("circumference of a circle with radius 5 is roughtly 31.416", () => {
   // Given
@@ -11,3 +11,14 @@ Deno.test("circumference of a circle with radius 5 is roughtly 31.416", () => {
   // Then
   assertAlmostEquals(actual, 31.416, 0.01);
 });
+
+Deno.test(""), () => {
+ // Arrange
+  const rectangle = new Rectangle(5, 5);
+
+  // Act
+  const diagonal= Rectangle.diagonal(rectangle);
+
+  // Assert
+  assertAlmostEquals(diagonal, )
+};
