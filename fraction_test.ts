@@ -36,7 +36,7 @@ Deno.test("1/3 + 2/6 = 2/3 is roughly 0.67", () => {
 });
 
 
-Deno.test("5 * 5 is 25", () => {
+Deno.test("5/5 * 5/5 is 25/25 (1/1)", () => {
   // Arrange
   const fraction = new Fraction(5, 5);
 
@@ -44,5 +44,29 @@ Deno.test("5 * 5 is 25", () => {
  fraction.multiply(fraction);
 
   // Assert
-  assertEquals(fraction.toString(), "25/25");
+  assertEquals(fraction.toString(), "1/1");
+});
+
+Deno.test("2/4 - 1/4 = 1/4", () => {
+  // Arrange
+  const left = new Fraction(2, 4);
+  const right = new Fraction(1, 4);
+
+  // Act
+  left.subtract(right);
+
+  // Assert
+  assertEquals(left.toFloat(0.01), 0.25);
+});
+
+Deno.test("5/8 / 3/4 = 5/6", () => {
+  // Arrange
+  const left = new Fraction(5, 8);
+  const right = new Fraction(3, 4);
+
+  // Act
+  left.divide(right);
+
+  // Assert
+  assertEquals(left.toFloat(0.01), 0.83);
 });
