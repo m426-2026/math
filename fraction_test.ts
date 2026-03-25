@@ -34,3 +34,21 @@ Deno.test("1/3 + 2/6 = 2/3 is roughly 0.67", () => {
   // Assert
   assertAlmostEquals(left.toFloat(0.01), 0.67);
 });
+
+Deno.test("throws error when parsing 3/0", () => {
+  try {
+    Fraction.parse("3 / 0");
+  } catch (e) {
+    return;
+  }
+  throw new Error("Expected error was not thrown");
+});
+
+Deno.test("throws error on invalid syntax", () => {
+  try {
+    Fraction.parse("3-4");
+  } catch {
+    return;
+  }
+  throw new Error("Expected error was not thrown");
+});
