@@ -61,3 +61,13 @@ Deno.test("2/9 / 4/7 is roughly 0.39", () => {
 
   assertEquals(left.toFloat(0.01), 0.39);
 })
+
+Deno.test("2/3 - 2/6 is 6/18", () => {
+  const left = new Fraction(2, 3);
+  const right = new Fraction(2, 6);
+  left.subtract(right);
+
+  const result = left.toString();
+
+  assertEquals(result, "6/18");
+})
