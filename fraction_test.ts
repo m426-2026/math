@@ -43,3 +43,12 @@ Deno.test("2/3 - 2/6 is roughly 1/3", () => {
 
   assertAlmostEquals(left.toFloat(0.01), 0.33);
 });
+
+Deno.test("1/2 * 1/2 is 1/4", () => {
+  const left = new Fraction(1, 2);
+  const right = new Fraction(1, 2);
+
+  left.multiply(right);
+
+  assertEquals(left.toFloat(0.01), 0.25);
+})
