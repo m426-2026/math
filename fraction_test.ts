@@ -1,4 +1,4 @@
-import { assertAlmostEquals, assertEquals } from "@std/assert";
+import { assertAlmostEquals, assertEquals, assertThrows } from "@std/assert";
 import { Fraction } from "./fraction.ts";
 
 Deno.test("fraction of 1/1 is 1.0", () => {
@@ -71,3 +71,24 @@ Deno.test("2/3 - 2/6 is 6/18", () => {
 
   assertEquals(result, "6/18");
 })
+
+Deno.test("string 4/13 is fraction 4/13", () => {
+  const fractionString = "4/13";
+  const expected = new Fraction(4, 13)
+
+  const fraction = Fraction.parse(fractionString);
+
+  assertEquals(fraction, expected);
+});
+
+Deno.test("string fourDividedByThirteen is not a valid fraction", () => {
+  const fractionString = "fourDividedByThirteen";
+  const errorMessage = "illegal syntax: \"[numerator]/[denominator]\" required"
+  assertThrows(() => Fraction.parse(fractionString), Error, errorMessage);
+});
+
+Deno.test("string four/13 is not a valid fraction", () => {
+  const fractionString = "four/13";
+  const errorMessage = "non-numeric numerator/denominator"
+  assertThrows(() => Fraction.parse(fractionString), Error, errorMessage);
+});
