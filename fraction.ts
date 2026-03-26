@@ -1,5 +1,5 @@
 import { roundTo } from "./utils.ts";
-import { gcdBruteForce } from "./gcd.ts";
+import { gcdEuklid } from "./gcd.ts";
 
 export class Fraction {
   constructor(
@@ -46,7 +46,7 @@ export class Fraction {
   }
 
   public cancel() {
-    const ggT = gcdBruteForce(this.numerator, this.denominator);
+    const ggT = gcdEuklid(this.numerator, this.denominator);
 
     const newNumerator = this.numerator / ggT; 
     const newDenominator = this.denominator / ggT;

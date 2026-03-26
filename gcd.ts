@@ -8,3 +8,14 @@ export function gcdBruteForce(a: number, b: number): number {
   return 1;
 }
 
+export function gcdEuklid(a: number, b: number): number { 
+  if (a === b) {
+    return a;
+  }
+  
+  if (a > b) {
+    return gcdEuklid(a - b, b);
+  }
+  
+  return gcdEuklid(a, b - a);
+}
