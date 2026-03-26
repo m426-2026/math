@@ -1,5 +1,5 @@
 import { assertEquals } from "@std/assert";
-import { gcdBruteForce, gcdEuclid } from "./gcd.ts";
+import { gcdBruteForce} from "./gcd.ts";
 
 Deno.test("gcdBruteForce of 12 and 8 is 4", () => {
   // Arrange

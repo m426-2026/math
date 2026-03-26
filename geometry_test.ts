@@ -12,7 +12,7 @@ Deno.test("circumference of a circle with radius 5 is roughtly 31.416", () => {
   assertAlmostEquals(actual, 31.416, 0.01);
 });
 
-Deno.test("", () => {
+Deno.test("area of a circle with radius 2 is roughly 12.566", () => {
   // Arrange
   const circle = new Circle(new Point2D(3, 4), 2);
 
