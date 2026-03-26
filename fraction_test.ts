@@ -29,47 +29,47 @@ Deno.test("1/3 + 2/6 = 2/3 is roughly 0.67", () => {
   const right = new Fraction(2, 6);
 
   // Act
-  left.add(right);
+  const actual = left.add(right);
 
   // Assert
-  assertAlmostEquals(left.toFloat(0.01), 0.67);
+  assertAlmostEquals(actual.toFloat(0.01), 0.67);
 });
 
 Deno.test("2/3 - 2/6 is roughly 0.33", () => {
   const left = new Fraction(2, 3);
   const right = new Fraction(2, 6);
 
-  left.subtract(right);
+  const actual = left.subtract(right);
 
-  assertAlmostEquals(left.toFloat(0.01), 0.33);
+  assertAlmostEquals(actual.toFloat(0.01), 0.33);
 });
 
 Deno.test("2/5 * 3/7 is roughly 0.17", () => {
   const left = new Fraction(2, 5);
   const right = new Fraction(3, 7);
 
-  left.multiply(right);
+  const actual = left.multiply(right);
 
-  assertEquals(left.toFloat(0.01), 0.17);
+  assertEquals(actual.toFloat(0.01), 0.17);
 })
 
 Deno.test("2/9 / 4/7 is roughly 0.39", () => {
   const left = new Fraction(2, 9)
   const right = new Fraction(4, 7);
 
-  left.divide(right);
+  const actual = left.divide(right);
 
-  assertEquals(left.toFloat(0.01), 0.39);
+  assertEquals(actual.toFloat(0.01), 0.39);
 })
 
 Deno.test("2/3 - 2/6 is 6/18", () => {
   const left = new Fraction(2, 3);
   const right = new Fraction(2, 6);
-  left.subtract(right);
+  const result = left.subtract(right);
 
-  const result = left.toString();
+  const actual = result.toString();
 
-  assertEquals(result, "6/18");
+  assertEquals(actual, "6/18");
 })
 
 Deno.test("string 4/13 is fraction 4/13", () => {
