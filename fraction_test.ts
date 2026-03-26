@@ -70,3 +70,25 @@ Deno.test("5/8 / 3/4 = 5/6", () => {
   // Assert
   assertEquals(left.toFloat(0.01), 0.83);
 });
+
+Deno.test("1/1 remains 1/1", () => {
+  // Arrange
+  const fraction = new Fraction(1, 1);
+
+  // Act
+  fraction.cancel();
+
+  // Assert
+  assertEquals(fraction.toString(), "1/1");
+});
+
+Deno.test("2/4 becomes 1/2", () => {
+  // Arrange
+  const fraction = new Fraction(2, 4);
+
+  // Act
+  fraction.cancel();
+
+  // Assert
+  assertEquals(fraction.toString(), "1/2");
+});

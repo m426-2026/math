@@ -1,4 +1,5 @@
 import { roundTo } from "./utils.ts";
+import { gcdBruteForce } from "./gcd.ts";
 
 export class Fraction {
   constructor(
@@ -42,6 +43,15 @@ export class Fraction {
 
   public toString(): string {
     return `${this.numerator}/${this.denominator}`;
+  }
+
+  public cancel() {
+    const ggT = gcdBruteForce(this.numerator, this.denominator);
+
+    const newNumerator = this.numerator / ggT; 
+    const newDenominator = this.denominator / ggT;
+    this.numerator = newNumerator;
+    this.denominator = newDenominator;
   }
 
   public static parse(expression: string): Fraction {
