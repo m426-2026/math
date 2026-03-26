@@ -92,3 +92,16 @@ Deno.test("string four/13 is not a valid fraction", () => {
   const errorMessage = "non-numeric numerator/denominator"
   assertThrows(() => Fraction.parse(fractionString), Error, errorMessage);
 });
+
+Deno.test("2/0 is not a valid fraction", () => {
+  const numerator = 2;
+  const denominator = 0;
+  const errorMessage = "Denominator cannot be 0";
+  assertThrows(() => new Fraction(numerator, denominator), Error, errorMessage);
+})
+
+Deno.test("string 69/0 is not a valid fraction", () => {
+  const fractionString = "69/0";
+  const errorMessage = "Denominator cannot be 0";
+  assertThrows(() => Fraction.parse(fractionString), Error, errorMessage);
+})

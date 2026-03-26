@@ -4,7 +4,11 @@ export class Fraction {
   constructor(
     private numerator: number,
     private denominator: number,
-  ) {}
+  ) {
+    if (denominator === 0) {
+      throw new Error(`Denominator cannot be 0`);
+    }
+  }
 
   public add(other: Fraction) {
     const newNumerator =
@@ -51,6 +55,9 @@ export class Fraction {
     }
     const numerator = Number.parseInt(parts[0].trim());
     const denominator = Number.parseFloat(parts[1].trim());
+    if (denominator === 0) {
+      throw new Error(`Denominator cannot be 0`);
+    }
     if (Number.isNaN(numerator) || Number.isNaN(denominator)) {
       throw new Error(`non-numeric numerator/denominator`);
     }
