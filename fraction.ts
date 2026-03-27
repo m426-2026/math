@@ -1,3 +1,4 @@
+import { GCD } from "./gcd.ts";
 import { roundTo } from "./utils.ts";
 
 export class Fraction {
@@ -12,6 +13,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public subtract(other: Fraction) {
@@ -20,6 +22,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public multiply(other: Fraction) {
@@ -27,11 +30,21 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public divide(other: Fraction) {
     const newNumerator = this.numerator * other.denominator;
     const newDenominator = this.denominator * other.numerator;
+    this.numerator = newNumerator;
+    this.denominator = newDenominator;
+    this.cancel();
+  }
+
+  public cancel() {
+    const gcd = GCD.gcdEuclid(this.numerator, this.denominator);
+    const newNumerator = this.numerator / gcd;
+    const newDenominator = this.denominator / gcd;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
   }
@@ -54,6 +67,8 @@ export class Fraction {
     if (Number.isNaN(numerator) || Number.isNaN(denominator)) {
       throw new Error(`non-numeric numerator/denominator`);
     }
-    return new Fraction(numerator, denominator);
+    const fraction = new Fraction(numerator, denominator);
+    fraction.cancel();
+    return fraction;
   }
 }

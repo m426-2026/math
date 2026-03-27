@@ -113,3 +113,14 @@ Deno.test("Fails when no number but has /", () => {
     Fraction.parse(stringToParse);
   });
 });
+
+Deno.test("Cancel works and shortens the fraction with 8 and 12", () => {
+  // Arrange
+  const fraction = new Fraction(8, 12);
+
+  // Act
+  fraction.cancel();
+
+  // Assert
+  assertEquals(fraction, new Fraction(2, 3));
+});
