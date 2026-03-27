@@ -35,6 +35,7 @@ Deno.test("3/4 - 1/4 = 0.5", () => {
 
   assertEquals(result.toFloat(0.01), 0.5);
   assertEquals(left.toString(), "3/4");
+});
 
 Deno.test("2/3 * 3/4 = 0.5", () => {
   const left = new Fraction(2, 3);
@@ -105,4 +106,63 @@ Deno.test("Fraction.parse with denominator 0 throws error", () => {
     "denominator must not be zero",
   );
 });
+
+// Tests für Aufgabe 2: Bruch kürzen
+Deno.test("cancel 1/1 stays 1/1", () => {
+  const fraction = new Fraction(1, 1);
+  const cancelled = fraction.cancel();
+  assertEquals(cancelled.toString(), "1/1");
+});
+
+Deno.test("cancel 2/4 becomes 1/2", () => {
+  const fraction = new Fraction(2, 4);
+  const cancelled = fraction.cancel();
+  assertEquals(cancelled.toString(), "1/2");
+});
+
+Deno.test("cancel 18/27 becomes 2/3", () => {
+  const fraction = new Fraction(18, 27);
+  const cancelled = fraction.cancel();
+  assertEquals(cancelled.toString(), "2/3");
+});
+
+Deno.test("cancel 6/9 becomes 2/3", () => {
+  const fraction = new Fraction(6, 9);
+  const cancelled = fraction.cancel();
+  assertEquals(cancelled.toString(), "2/3");
+});
+
+Deno.test("cancel 81/36 becomes 9/4", () => {
+  const fraction = new Fraction(81, 36);
+  const cancelled = fraction.cancel();
+  assertEquals(cancelled.toString(), "9/4");
+});
+
+Deno.test("cancel 3/7 stays 3/7 (ggT=1)", () => {
+  const fraction = new Fraction(3, 7);
+  const cancelled = fraction.cancel();
+  assertEquals(cancelled.toString(), "3/7");
+});
+
+// Aufgabe 4: Automatische Kürzung
+Deno.test("fraction is automatically cancelled in constructor", () => {
+  const fraction = new Fraction(2, 4);
+  assertEquals(fraction.toString(), "1/2");
+});
+
+Deno.test("fraction 18/27 is automatically cancelled to 2/3", () => {
+  const fraction = new Fraction(18, 27);
+  assertEquals(fraction.toString(), "2/3");
+});
+
+Deno.test("Fraction.parse automatically cancels", () => {
+  const fraction = Fraction.parse("6/9");
+  assertEquals(fraction.toString(), "2/3");
+});
+
+Deno.test("arithmetic operations result in cancelled fractions", () => {
+  const a = new Fraction(1, 3);
+  const b = new Fraction(2, 6);
+  const result = a.add(b);
+  assertEquals(result.toString(), "2/3");
 });
