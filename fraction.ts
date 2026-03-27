@@ -5,7 +5,11 @@ export class Fraction {
   constructor(
     private numerator: number,
     private denominator: number,
-  ) {}
+  ) {
+    const divisor = gcdEuklid(this.numerator, this.denominator);
+    this.numerator = this.numerator / divisor;
+    this.denominator = this.denominator / divisor;
+  }
 
   public add(other: Fraction) {
     const newNumerator =

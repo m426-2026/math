@@ -44,7 +44,7 @@ Deno.test("5/5 * 5/5 is 25/25 (1/1)", () => {
  fraction.multiply(fraction);
 
   // Assert
-  assertEquals(fraction.toString(), "25/25");
+  assertEquals(fraction.toString(), "1/1");
 });
 
 Deno.test("2/4 - 1/4 = 1/4", () => {
