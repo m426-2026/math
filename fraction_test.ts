@@ -105,3 +105,21 @@ Deno.test("string 69/0 is not a valid fraction", () => {
   const errorMessage = "Denominator cannot be 0";
   assertThrows(() => Fraction.parse(fractionString), Error, errorMessage);
 })
+
+Deno.test("fraction 1/1 is cancelled 1", () => {
+  const fraction = new Fraction(1, 1);
+  const expected = new Fraction(1, 1);
+
+  const actual = fraction.cancel();
+
+  assertEquals(actual, expected);
+})
+
+Deno.test("fraction 2/4 is cancelled 1/2", () => {
+  const fraction = new Fraction(2, 4);
+  const expected = new Fraction(1, 2);
+
+  const actual = fraction.cancel();
+
+  assertEquals(actual, expected);
+})

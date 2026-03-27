@@ -1,4 +1,5 @@
 import { roundTo } from "./utils.ts";
+import { Gcd } from "./gcd.ts";
 
 export class Fraction {
   constructor(
@@ -58,5 +59,13 @@ export class Fraction {
       throw new Error(`non-numeric numerator/denominator`);
     }
     return new Fraction(numerator, denominator);
+  }
+
+  public cancel() {
+    const gcd = new Gcd().gcdBruteForce(this.numerator, this.denominator);
+    const newNumerator = this.numerator / gcd;
+    const newDenominator = this.denominator / gcd;
+
+    return new Fraction(newNumerator, newDenominator);
   }
 }
