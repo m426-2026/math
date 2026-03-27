@@ -1,39 +1,51 @@
 import { roundTo } from "./utils.ts";
+import { gcdEuclid } from "./gcd.ts";
 
 export class Fraction {
-  constructor(
-    private numerator: number,
-    private denominator: number,
-  ) {}
+  private numerator: number;
+  private denominator: number;
 
-  public add(other: Fraction) {
+  constructor(numerator: number, denominator: number) {
+    if (denominator === 0) {
+      throw new Error("denominator must not be zero");
+    }
+    // Automatische Kürzung (Aufgabe 4)
+    const gcd = gcdEuclid(Math.abs(numerator), Math.abs(denominator));
+    let cancelledNumerator = numerator / gcd;
+    let cancelledDenominator = denominator / gcd;
+    // Negatives Vorzeichen immer im Zähler
+    if (cancelledDenominator < 0) {
+      cancelledNumerator = -cancelledNumerator;
+      cancelledDenominator = -cancelledDenominator;
+    }
+    this.numerator = cancelledNumerator;
+    this.denominator = cancelledDenominator;
+  }
+
+  public add(other: Fraction): Fraction {
     const newNumerator =
       this.numerator * other.denominator + other.numerator * this.denominator;
     const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    return new Fraction(newNumerator, newDenominator);
   }
 
-  public subtract(other: Fraction) {
+  public subtract(other: Fraction): Fraction {
     const newNumerator =
       this.numerator * other.denominator - other.numerator * this.denominator;
     const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    return new Fraction(newNumerator, newDenominator);
   }
 
-  public multiply(other: Fraction) {
+  public multiply(other: Fraction): Fraction {
     const newNumerator = this.numerator * other.numerator;
     const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    return new Fraction(newNumerator, newDenominator);
   }
 
-  public divide(other: Fraction) {
+  public divide(other: Fraction): Fraction {
     const newNumerator = this.numerator * other.denominator;
     const newDenominator = this.denominator * other.numerator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    return new Fraction(newNumerator, newDenominator);
   }
 
   public toFloat(precision: number): number {
@@ -55,5 +67,11 @@ export class Fraction {
       throw new Error(`non-numeric numerator/denominator`);
     }
     return new Fraction(numerator, denominator);
+  }
+
+  public cancel(): Fraction {
+    // Da der Bruch bereits im Konstruktor gekürzt wird,
+    // gibt cancel() einfach eine Kopie zurück
+    return new Fraction(this.numerator, this.denominator);
   }
 }
