@@ -1,9 +1,10 @@
 import { roundTo } from "./utils.ts";
+import { gcdBruteForce } from "./gcd.ts";
 
 export class Fraction {
   constructor(
-    private numerator: number,
-    private denominator: number,
+    public numerator: number,
+    public denominator: number,
   ) {}
 
   public add(other: Fraction) {
@@ -55,5 +56,14 @@ export class Fraction {
       throw new Error(`non-numeric numerator/denominator`);
     }
     return new Fraction(numerator, denominator);
+  }
+
+
+  // Aufgabe 2: Bruch kürzen
+    cancel(): void {
+    const ggT = gcdBruteForce(this.numerator, this.denominator);
+
+    this.numerator = this.numerator / ggT;
+    this.denominator = this.denominator / ggT;
   }
 }
