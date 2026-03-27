@@ -1,3 +1,4 @@
+import { gcd } from "./gcd.ts";
 import { roundTo } from "./utils.ts";
 
 export class Fraction {
@@ -10,6 +11,9 @@ export class Fraction {
       throw new Error("denominator cannot be zero");
     }
     this.denominator = denominator;
+    const gcdValue = gcd.gcdEuclid(numerator, denominator);
+    this.numerator = numerator / gcdValue;
+    this.denominator = denominator / gcdValue;
   }
 
   public static add(main: Fraction, other: Fraction) {
@@ -61,5 +65,13 @@ export class Fraction {
       throw new Error(`non-numeric numerator/denominator`);
     }
     return new Fraction(numerator, denominator);
+  }
+
+  public static cancel(fraction: Fraction): Fraction {
+    const gcdValue = gcd.gcdEuclid(fraction.numerator, fraction.denominator);
+    return new Fraction(
+      fraction.numerator / gcdValue,
+      fraction.denominator / gcdValue,
+    );
   }
 }
