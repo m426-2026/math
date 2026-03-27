@@ -49,6 +49,7 @@ Deno.test("toString works", () => {
 Deno.test("parse 4/2", () => {
   const f = Fraction.parse("4/2");
   assertEquals(f.toString(), "4/2");
+<<<<<<< HEAD
 });
 
 // Aufgabe 2: Bruch kürzen
