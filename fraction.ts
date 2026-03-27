@@ -1,39 +1,49 @@
+import { gcd } from "./gcd.ts";
 import { roundTo } from "./utils.ts";
 
 export class Fraction {
+  private denominator: number;
   constructor(
     private numerator: number,
-    private denominator: number,
-  ) {}
+    denominator: number,
+  ) {
+    if (denominator === 0) {
+      throw new Error("denominator cannot be zero");
+    }
+    this.denominator = denominator;
+    const gcdValue = gcd.gcdEuclid(numerator, denominator);
+    this.numerator = numerator / gcdValue;
+    this.denominator = denominator / gcdValue;
+  }
 
-  public add(other: Fraction) {
+  public static add(main: Fraction, other: Fraction) {
     const newNumerator =
-      this.numerator * other.denominator + other.numerator * this.denominator;
-    const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+      main.numerator * other.denominator + other.numerator * main.denominator;
+    const newDenominator = main.denominator * other.denominator;
+    main.numerator = newNumerator;
+    main.denominator = newDenominator;
   }
 
-  public subtract(other: Fraction) {
+  public static subtract(main: Fraction, other: Fraction) {
     const newNumerator =
-      this.numerator * other.denominator - other.numerator * this.denominator;
-    const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+      main.numerator * other.denominator - other.numerator * main.denominator;
+    const newDenominator = main.denominator * other.denominator;
+    main.numerator = newNumerator;
+    main.denominator = newDenominator;
   }
 
-  public multiply(other: Fraction) {
-    const newNumerator = this.numerator * other.numerator;
-    const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+  public static multiply(main: Fraction, other: Fraction) {
+    const newNumerator = main.numerator * other.numerator;
+    const newDenominator = main.denominator * other.denominator;
+    main.numerator = newNumerator;
+    main.denominator = newDenominator;
   }
 
-  public divide(other: Fraction) {
-    const newNumerator = this.numerator * other.denominator;
-    const newDenominator = this.denominator * other.numerator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+  public static divide(main: Fraction, other: Fraction) {
+    const newNumerator = main.numerator * other.denominator;
+    const newDenominator = main.denominator * other.numerator;
+    main.numerator = newNumerator;
+    main.denominator = newDenominator;
   }
 
   public toFloat(precision: number): number {
@@ -55,5 +65,13 @@ export class Fraction {
       throw new Error(`non-numeric numerator/denominator`);
     }
     return new Fraction(numerator, denominator);
+  }
+
+  public static cancel(fraction: Fraction): Fraction {
+    const gcdValue = gcd.gcdEuclid(fraction.numerator, fraction.denominator);
+    return new Fraction(
+      fraction.numerator / gcdValue,
+      fraction.denominator / gcdValue,
+    );
   }
 }
