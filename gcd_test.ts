@@ -1,4 +1,4 @@
-import { assertAlmostEquals, assertEquals } from "@std/assert";
+import { assertEquals } from "@std/assert";
 import { Gcd } from "./gcd.ts";
 
 Deno.test("gcd of 1,1 is 1", () => {
