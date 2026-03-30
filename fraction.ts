@@ -1,10 +1,15 @@
 import { roundTo } from "./utils.ts";
+import { gcdEuklid } from "./gcd.ts";
 
 export class Fraction {
   constructor(
     private numerator: number,
     private denominator: number,
-  ) {}
+  ) {
+    const divisor = gcdEuklid(this.numerator, this.denominator);
+    this.numerator = this.numerator / divisor;
+    this.denominator = this.denominator / divisor;
+  }
 
   public add(other: Fraction) {
     const newNumerator =
@@ -42,6 +47,15 @@ export class Fraction {
 
   public toString(): string {
     return `${this.numerator}/${this.denominator}`;
+  }
+
+  public cancel() {
+    const ggT = gcdEuklid(this.numerator, this.denominator);
+
+    const newNumerator = this.numerator / ggT; 
+    const newDenominator = this.denominator / ggT;
+    this.numerator = newNumerator;
+    this.denominator = newDenominator;
   }
 
   public static parse(expression: string): Fraction {
