@@ -1,39 +1,51 @@
 import { roundTo } from "./utils.ts";
+import { gcdBruteForce } from "./gcd.ts";
 
 export class Fraction {
   constructor(
     private numerator: number,
     private denominator: number,
-  ) {}
+  ) {
+    // Nenner darf nicht 0 sein (Division durch 0 ist undefiniert)
+    if (denominator === 0) {
+      throw new Error("denominator must not be 0");
+    }
+  }
 
-  public add(other: Fraction) {
+  // Gibt einen neuen Bruch zurück, ohne das Original zu verändern
+  public add(other: Fraction): Fraction {
     const newNumerator =
       this.numerator * other.denominator + other.numerator * this.denominator;
     const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    return new Fraction(newNumerator, newDenominator);
   }
 
-  public subtract(other: Fraction) {
+  // Gibt einen neuen Bruch zurück, ohne das Original zu verändern
+  public subtract(other: Fraction): Fraction {
     const newNumerator =
       this.numerator * other.denominator - other.numerator * this.denominator;
     const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    return new Fraction(newNumerator, newDenominator);
   }
 
-  public multiply(other: Fraction) {
+  // Gibt einen neuen Bruch zurück, ohne das Original zu verändern
+  public multiply(other: Fraction): Fraction {
     const newNumerator = this.numerator * other.numerator;
     const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    return new Fraction(newNumerator, newDenominator);
   }
 
-  public divide(other: Fraction) {
+  // Gibt einen neuen Bruch zurück, ohne das Original zu verändern
+  public divide(other: Fraction): Fraction {
     const newNumerator = this.numerator * other.denominator;
     const newDenominator = this.denominator * other.numerator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    return new Fraction(newNumerator, newDenominator);
+  }
+
+  // Gibt einen gekürzten Bruch zurück
+  public cancel(): Fraction {
+    const gcd = gcdBruteForce(this.numerator, this.denominator);
+    return new Fraction(this.numerator / gcd, this.denominator / gcd);
   }
 
   public toFloat(precision: number): number {
