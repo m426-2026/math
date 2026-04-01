@@ -158,3 +158,90 @@ Deno.test("throw error when dividing by zero fraction", () => {
       "cannot divide by zero",
   );
 });
+
+Deno.test("4/8 should cancel to 1/2", () => {
+  // Arrange
+  const fraction = new Fraction(4, 8);
+
+  // Assert
+  assertEquals(fraction.numerator, 1);
+  assertEquals(fraction.denominator, 2);
+});
+
+Deno.test("3/7 should cancel to 3/7", () => {
+  // Arrange
+  const fraction = new Fraction(3, 7);
+
+  // Assert
+  assertEquals(fraction.numerator, 3);
+  assertEquals(fraction.denominator, 7);
+});
+
+Deno.test("6/9 should cancel to 2/3", () => {
+  // Arrange
+  const fraction = new Fraction(6, 9);
+
+  // Assert
+  assertEquals(fraction.numerator, 2);
+  assertEquals(fraction.denominator, 3);
+});
+
+Deno.test("1/4 + 1/4 = 2/4 should cancel to 1/2", () => {
+  // Arrange
+  const left = new Fraction(1, 4);
+  const right = new Fraction(1, 4);
+
+  //Act
+  left.add(right);
+
+  //Assert
+  assertEquals(left.numerator, 1);
+  assertEquals(left.denominator, 2);
+});
+
+Deno.test("5/6 - 1/6 = 4/6 should cancel to 2/3", () => {
+  //Arrange
+  const left = new Fraction(5, 6);
+  const right = new Fraction(1, 6);
+
+  //Act
+  left.subtract(right);
+
+  //Assert
+  assertEquals(left.numerator, 2);
+  assertEquals(left.denominator, 3);
+});
+
+Deno.test("2/3 * 3/4 = 6/12 should cancel to 1/2", () => {
+  // Arrange
+  const left = new Fraction(2, 3);
+  const right = new Fraction(3, 4);
+
+  //Act
+  left.multiply(right);
+
+  //Assert
+  assertEquals(left.numerator, 1);
+  assertEquals(left.denominator, 2);
+});
+
+Deno.test("2/3 / 4/3 = 6/12 should cancel to 1/2", () => {
+  //Arrange
+  const left = new Fraction(2, 3);
+  const right = new Fraction(4, 3);
+  //Act
+  left.divide(right);
+
+  //Assert
+  assertEquals(left.numerator, 1);
+  assertEquals(left.denominator, 2);
+});
+
+Deno.test("fraction parse 6/7 is automatically cancelled to 2/3", () => {
+  //Arrange
+  const fraction = Fraction.parse("6/9");
+
+  //Assert
+  assertEquals(fraction.numerator, 2);
+  assertEquals(fraction.denominator, 3);
+});
