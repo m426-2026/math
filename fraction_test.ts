@@ -169,3 +169,85 @@ Deno.test("parse throws error for zero denominator", () => {
     "denominator must not be zero",
   );
 });
+
+Deno.test("cancel reduces 2/4 to 1/2", () => {
+  // Arrange
+  const fraction = new Fraction(2, 4);
+
+  // Act & Assert
+  assertEquals(fraction.toString(), "1/2");
+});
+
+Deno.test("cancel reduces 6/9 to 2/3", () => {
+  // Arrange
+  const fraction = new Fraction(6, 9);
+
+  // Act & Assert
+  assertEquals(fraction.toString(), "2/3");
+});
+
+Deno.test("cancel keeps 1/3 as 1/3", () => {
+  // Arrange
+  const fraction = new Fraction(1, 3);
+
+  // Act & Assert
+  assertEquals(fraction.toString(), "1/3");
+});
+
+Deno.test("parse '4/8' is automatically cancelled to 1/2", () => {
+  // Arrange
+
+  // Act
+  const fraction = Fraction.parse("4/8");
+
+  // Assert
+  assertEquals(fraction.toString(), "1/2");
+});
+
+Deno.test("add 1/3 + 2/6 results in cancelled 2/3", () => {
+  // Arrange
+  const left = new Fraction(1, 3);
+  const right = new Fraction(2, 6);
+
+  // Act
+  left.add(right);
+
+  // Assert
+  assertEquals(left.toString(), "2/3");
+});
+
+Deno.test("subtract 1/2 - 1/4 results in cancelled 1/4", () => {
+  // Arrange
+  const left = new Fraction(1, 2);
+  const right = new Fraction(1, 4);
+
+  // Act
+  left.subtract(right);
+
+  // Assert
+  assertEquals(left.toString(), "1/4");
+});
+
+Deno.test("multiply 2/3 * 3/4 results in cancelled 1/2", () => {
+  // Arrange
+  const left = new Fraction(2, 3);
+  const right = new Fraction(3, 4);
+
+  // Act
+  left.multiply(right);
+
+  // Assert
+  assertEquals(left.toString(), "1/2");
+});
+
+Deno.test("divide 1/2 / 1/4 results in cancelled 2/1", () => {
+  // Arrange
+  const left = new Fraction(1, 2);
+  const right = new Fraction(1, 4);
+
+  // Act
+  left.divide(right);
+
+  // Assert
+  assertEquals(left.toString(), "2/1");
+});
