@@ -1,10 +1,16 @@
 import { roundTo } from "./utils.ts";
+import { GCD } from "./gcd.ts";
 
 export class Fraction {
   constructor(
     private numerator: number,
     private denominator: number,
-  ) {}
+  ) {
+    if (denominator === 0) {
+      throw new Error("denominator must not be zero");
+    }
+    this.simplify();
+  }
 
   public add(other: Fraction) {
     const newNumerator =
@@ -12,6 +18,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.simplify();
   }
 
   public subtract(other: Fraction) {
@@ -20,6 +27,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.simplify();
   }
 
   public multiply(other: Fraction) {
@@ -27,13 +35,18 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.simplify();
   }
 
   public divide(other: Fraction) {
+    if (other.numerator === 0) {
+      throw new Error("division by zero");
+    }
     const newNumerator = this.numerator * other.denominator;
     const newDenominator = this.denominator * other.numerator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.simplify();
   }
 
   public toFloat(precision: number): number {
@@ -42,6 +55,17 @@ export class Fraction {
 
   public toString(): string {
     return `${this.numerator}/${this.denominator}`;
+  }
+
+  public cancel(): Fraction {
+    const gcd = GCD.gcdEuclid(this.numerator, this.denominator);
+    return new Fraction(this.numerator / gcd, this.denominator / gcd);
+  }
+
+  private simplify(): void {
+    const gcd = GCD.gcdEuclid(this.numerator, this.denominator);
+    this.numerator = this.numerator / gcd;
+    this.denominator = this.denominator / gcd;
   }
 
   public static parse(expression: string): Fraction {
@@ -54,6 +78,10 @@ export class Fraction {
     if (Number.isNaN(numerator) || Number.isNaN(denominator)) {
       throw new Error(`non-numeric numerator/denominator`);
     }
-    return new Fraction(numerator, denominator);
+    if (denominator === 0) {
+      throw new Error("denominator must not be zero");
+    }
+    const fraction = new Fraction(numerator, denominator);
+    return fraction;
   }
 }
