@@ -1,4 +1,5 @@
 import { roundTo } from "./utils.ts";
+import { Gcd } from "./gcd.ts";
 
 export class Fraction {
   constructor(
@@ -11,27 +12,37 @@ if (denominator === 0) {
   }
 }
 
+  public cancel()
+  {
+    const gcd = Gcd.gcdEuclid(this.numerator, this.denominator)
+    this.numerator = this.numerator / gcd;
+    this.denominator = this.denominator / gcd;
+  }
+
   public add(other: Fraction) {
     const newNumerator =
       this.numerator * other.denominator + other.numerator * this.denominator;
     const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    const gcd = Gcd.gcdEuclid(newNumerator, newDenominator);
+    this.numerator = newNumerator / gcd;
+    this.denominator = newDenominator / gcd;
   }
 
   public subtract(other: Fraction) {
     const newNumerator =
       this.numerator * other.denominator - other.numerator * this.denominator;
     const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    const gcd = Gcd.gcdEuclid(newNumerator, newDenominator);
+    this.numerator = newNumerator / gcd;
+    this.denominator = newDenominator / gcd;
   }
 
   public multiply(other: Fraction) {
     const newNumerator = this.numerator * other.numerator;
     const newDenominator = this.denominator * other.denominator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    const gcd = Gcd.gcdEuclid(newNumerator, newDenominator);
+    this.numerator = newNumerator / gcd;
+    this.denominator = newDenominator / gcd;
   }
 
   public divide(other: Fraction) {
@@ -40,8 +51,9 @@ if (denominator === 0) {
     }
     const newNumerator = this.numerator * other.denominator;
     const newDenominator = this.denominator * other.numerator;
-    this.numerator = newNumerator;
-    this.denominator = newDenominator;
+    const gcd = Gcd.gcdEuclid(newNumerator, newDenominator);
+    this.numerator = newNumerator / gcd;
+    this.denominator = newDenominator / gcd;
   }
 
   public toFloat(precision: number): number {
@@ -62,6 +74,7 @@ if (denominator === 0) {
     if (Number.isNaN(numerator) || Number.isNaN(denominator)) {
       throw new Error(`non-numeric numerator/denominator`);
     }
-    return new Fraction(numerator, denominator);
+    const gcd = Gcd.gcdEuclid(numerator, denominator);
+    return new Fraction(numerator / gcd, denominator / gcd);
   }
 }

@@ -55,7 +55,7 @@ Deno.test("10/9 * 1/5 = 10/45 is roughly 0.22", () => {
   assertAlmostEquals(left.toFloat(0.01), 0.22);
 })
 
-Deno.test("1/2 * 1/3 = 1/6 is roughly 0.167", () => {
+Deno.test("1/2 - 1/3 = 1/6 is roughly 0.167", () => {
   // Arrange
   const left = new Fraction(1, 2);
   const right = new Fraction(1, 3);
@@ -65,13 +65,13 @@ Deno.test("1/2 * 1/3 = 1/6 is roughly 0.167", () => {
   assertAlmostEquals(left.toFloat(0.001), 0.167);
 })
 
-Deno.test("1/2 is written correctly", () => {
+Deno.test("10/100 is written correctly", () => {
   // Arrange
-  const teststring = "1/2"
+  const teststring = "10/100"
   //Act
   const newfraction = Fraction.parse(teststring);
 
-  assertEquals(newfraction,new Fraction(1, 2) );
+  assertEquals(newfraction,new Fraction(1, 10) );
 })
 
 Deno.test("1/2 is converted correctly", () => {
@@ -85,4 +85,33 @@ Deno.test("1/2 is converted correctly", () => {
 
 Deno.test("1/0 is caught correctly", () => {
   assertThrows(() => { const fraction = new Fraction(1, 0);}, "Denominator cannot be zero.")
+})
+
+Deno.test("10/20 is canceled 1/2", () => {
+  // Arrange
+  const fraction = new Fraction(10, 20);
+  // Act
+  fraction.cancel()
+  // Assert
+  assertEquals(fraction, new Fraction(1,2))
+})
+
+Deno.test("5/2 * 3/5 = 3/2", () => {
+  // Arrange
+  const left = new Fraction(5, 2);
+  const right = new Fraction(3, 5);
+  //Act
+  left.multiply(right);
+
+  assertEquals(left, new Fraction(3, 2));
+})
+
+Deno.test("10/2 / 2/3 = 15/2 ", () => {
+  // Arrange
+  const left = new Fraction(10, 2);
+  const right = new Fraction(2, 3);
+  //Act
+  left.divide(right);
+
+  assertEquals(left, new Fraction(15, 2));
 })
