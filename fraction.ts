@@ -1,10 +1,40 @@
 import { roundTo } from "./utils.ts";
 
 export class Fraction {
+  toNumber(): any {
+    throw new Error("Method not implemented.");
+  }
   constructor(
     private numerator: number,
     private denominator: number,
-  ) {}
+
+  ) {
+    if (denominator == 0) {
+      throw new Error("Denominator can't be 0")
+    }
+
+    this.cancel();
+  }
+
+    public cancel(): void{
+
+    let gcd = (a: number, b: number): number => {
+      while (b !== 0) {
+
+        let i = b;
+        b = a % b;
+        a = i;
+
+      }
+      return a;
+    };
+
+    // Unten: Wird benötigt da ansonsten das resultat nicht von z.b 18/27 zu 2/3 verkleinert wird.
+    let commonDivisor = gcd(this.numerator, this.denominator);
+    this.numerator /= commonDivisor;
+    this.denominator /= commonDivisor;
+
+  }
 
   public add(other: Fraction) {
     const newNumerator =
@@ -12,6 +42,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public subtract(other: Fraction) {
@@ -20,6 +51,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public multiply(other: Fraction) {
@@ -27,6 +59,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public divide(other: Fraction) {
@@ -34,6 +67,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.numerator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public toFloat(precision: number): number {
@@ -55,5 +89,10 @@ export class Fraction {
       throw new Error(`non-numeric numerator/denominator`);
     }
     return new Fraction(numerator, denominator);
+    
   }
+
+
+
+  
 }
