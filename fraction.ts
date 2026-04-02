@@ -62,7 +62,7 @@ export class Fraction {
   }
 
   public cancel() {
-    const gcd = new Gcd().gcdBruteForce(this.numerator, this.denominator);
+    const gcd = new Gcd().gcdEuclid(this.numerator, this.denominator);
     const newNumerator = this.numerator / gcd;
     const newDenominator = this.denominator / gcd;
 

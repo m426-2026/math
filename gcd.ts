@@ -8,4 +8,10 @@ export class Gcd {
         }
         return 1;
     }
+
+    public gcdEuclid(a: number, b: number): number {
+        if (a === b) return a;
+        if (a > b) return this.gcdEuclid(a - b, b);
+        return this.gcdEuclid(a, b - a);
+    }
 }
