@@ -1,10 +1,16 @@
 import { roundTo } from "./utils.ts";
+import { gcd } from "./gcd.ts";
 
 export class Fraction {
   constructor(
-    private numerator: number,
-    private denominator: number,
-  ) {}
+  private numerator: number,
+  private denominator: number,
+) {
+  if (denominator === 0) {
+    throw new Error("denominator must not be 0");
+  }
+  this.cancel();
+}
 
   public add(other: Fraction) {
     const newNumerator =
@@ -12,6 +18,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public subtract(other: Fraction) {
@@ -20,6 +27,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public multiply(other: Fraction) {
@@ -27,6 +35,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public divide(other: Fraction) {
@@ -34,6 +43,29 @@ export class Fraction {
     const newDenominator = this.denominator * other.numerator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
+  }
+
+  public potentiate(exponent: number) {
+    const newNumerator = this.numerator ** exponent;
+    const newDenominator = this.denominator ** exponent;
+    this.numerator = newNumerator;
+    this.denominator = newDenominator;
+  }
+
+  public squareRoot() {
+    const newNumerator = Math.sqrt(this.numerator);
+    const newDenominator = Math.sqrt(this.denominator);
+    this.numerator = newNumerator;
+    this.denominator = newDenominator;
+  }
+
+  public cancel() {
+    const a = new gcd(this.numerator, 0);
+    const b = new gcd(this.denominator, 0);
+    const divisor = a.gcdEuclid(b);
+    this.numerator = this.numerator / divisor;
+    this.denominator = this.denominator / divisor;
   }
 
   public toFloat(precision: number): number {
