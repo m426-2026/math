@@ -62,14 +62,14 @@ Deno.test("2/9 / 4/7 is roughly 0.39", () => {
   assertEquals(actual.toFloat(0.01), 0.39);
 })
 
-Deno.test("2/3 - 2/6 is 6/18", () => {
+Deno.test("2/3 - 2/6 is 1/3", () => {
   const left = new Fraction(2, 3);
   const right = new Fraction(2, 6);
   const result = left.subtract(right);
 
   const actual = result.toString();
 
-  assertEquals(actual, "6/18");
+  assertEquals(actual, "1/3");
 })
 
 Deno.test("string 4/13 is fraction 4/13", () => {
@@ -122,4 +122,19 @@ Deno.test("fraction 2/4 is cancelled 1/2", () => {
   const actual = fraction.cancel();
 
   assertEquals(actual, expected);
+})
+
+Deno.test("new Fraction(2, 4) is automatically cancelled to 1/2", () => {
+  const fraction = new Fraction(2, 4);
+
+  assertEquals(fraction.toString(), "1/2");
+})
+
+Deno.test("1/3 + 2/6 is automatically cancelled to 2/3", () => {
+  const left = new Fraction(1, 3);
+  const right = new Fraction(2, 6);
+
+  const actual = left.add(right);
+
+  assertEquals(actual.toString(), "2/3");
 })

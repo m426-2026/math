@@ -9,6 +9,9 @@ export class Fraction {
     if (denominator === 0) {
       throw new Error(`Denominator cannot be 0`);
     }
+    const gcd = new Gcd().gcdEuclid(Math.abs(numerator), Math.abs(denominator));
+    this.numerator = numerator / gcd;
+    this.denominator = denominator / gcd;
   }
 
   public add(other: Fraction): Fraction {
