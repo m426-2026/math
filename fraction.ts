@@ -1,10 +1,22 @@
 import { roundTo } from "./utils.ts";
+import { gcdEuclid } from "./gcd.ts";
 
 export class Fraction {
   constructor(
     private numerator: number,
     private denominator: number,
-  ) {}
+  ) {
+    if (denominator === 0) {
+      throw new Error("Denominator cannot be 0");
+    }
+    this.cancel();
+  }
+
+  public cancel() {
+    const teiler = gcdEuclid(Math.abs(this.numerator), Math.abs(this.denominator));
+    this.numerator = this.numerator / teiler;
+    this.denominator = this.denominator / teiler;
+  }
 
   public add(other: Fraction) {
     const newNumerator =
@@ -12,6 +24,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public subtract(other: Fraction) {
@@ -20,6 +33,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public multiply(other: Fraction) {
@@ -27,6 +41,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public divide(other: Fraction) {
@@ -34,6 +49,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.numerator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public toFloat(precision: number): number {
