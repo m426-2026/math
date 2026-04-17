@@ -1,4 +1,4 @@
-import { assertAlmostEquals, assertEquals } from "@std/assert";
+import { assertAlmostEquals, assertEquals, assertThrows } from "@std/assert";
 import { Fraction } from "./fraction.ts";
 
 Deno.test("fraction of 1/1 is 1.0", () => {
@@ -44,7 +44,7 @@ Deno.test("1/3 - 2/6 = 0", () => {
 	left.subtract(right);
 
 	// Assert
-	assertEquals(left.toFloat(0), 0);
+	assertEquals(left.toFloat(0.1), 0.0);
 });
 
 Deno.test("1/3 * 2/6 = 1/9", () => {
@@ -88,4 +88,22 @@ Deno.test("parse '5/2' creates correct fraction", () => {
 
 	// Assert
 	assertEquals(fraction.toString(), "5/2");
+});
+
+Deno.test("parse error cases", () => {
+	assertThrows(() => {
+		Fraction.parse("123");
+	});
+
+	assertThrows(() => {
+		Fraction.parse("1/2/3");
+	});
+
+	assertThrows(() => {
+		Fraction.parse("a/2");
+	});
+
+	assertThrows(() => {
+		Fraction.parse("1/b");
+	});
 });
