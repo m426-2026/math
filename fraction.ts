@@ -1,10 +1,13 @@
 import { roundTo } from "./utils.ts";
+import { gcdEuclid } from "./gcd.ts";
 
 export class Fraction {
   constructor(
     private numerator: number,
     private denominator: number,
-  ) {}
+  ) {
+    this.cancel();
+  }
 
   public add(other: Fraction) {
     const newNumerator =
@@ -12,6 +15,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public subtract(other: Fraction) {
@@ -20,6 +24,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public multiply(other: Fraction) {
@@ -27,6 +32,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
   }
 
   public divide(other: Fraction) {
@@ -34,6 +40,24 @@ export class Fraction {
     const newDenominator = this.denominator * other.numerator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.cancel();
+  }
+
+  public cancel(): Fraction {
+    const divisor = gcdEuclid(this.numerator, this.denominator);
+    if (divisor === 0) {
+      return this;
+    }
+
+    this.numerator /= divisor;
+    this.denominator /= divisor;
+
+    if (this.denominator < 0) {
+      this.numerator *= -1;
+      this.denominator *= -1;
+    }
+
+    return this;
   }
 
   public toFloat(precision: number): number {
@@ -50,7 +74,7 @@ export class Fraction {
       throw new Error(`illegal syntax: "[numerator]/[denominator]" required`);
     }
     const numerator = Number.parseInt(parts[0].trim());
-    const denominator = Number.parseFloat(parts[1].trim());
+    const denominator = Number.parseInt(parts[1].trim());
     if (Number.isNaN(numerator) || Number.isNaN(denominator)) {
       throw new Error(`non-numeric numerator/denominator`);
     }
