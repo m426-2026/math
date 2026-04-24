@@ -1,10 +1,16 @@
 import { roundTo } from "./utils.ts";
+import { gcdEuclid } from "./gcd.ts";
 
 export class Fraction {
   constructor(
     private numerator: number,
     private denominator: number,
-  ) {}
+  ) {
+    if (denominator === 0) {
+      throw new Error("denominator must not be zero");
+    }
+    this.reduce();
+  }
 
   public add(other: Fraction) {
     const newNumerator =
@@ -12,6 +18,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.reduce();
   }
 
   public subtract(other: Fraction) {
@@ -20,6 +27,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.reduce();
   }
 
   public multiply(other: Fraction) {
@@ -27,6 +35,7 @@ export class Fraction {
     const newDenominator = this.denominator * other.denominator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.reduce();
   }
 
   public divide(other: Fraction) {
@@ -34,6 +43,22 @@ export class Fraction {
     const newDenominator = this.denominator * other.numerator;
     this.numerator = newNumerator;
     this.denominator = newDenominator;
+    this.reduce();
+  }
+
+  public cancel(): Fraction {
+    const gcd = gcdEuclid(this.numerator, this.denominator);
+    return new Fraction(this.numerator / gcd, this.denominator / gcd);
+  }
+
+  private reduce() {
+    const gcd = gcdEuclid(this.numerator, this.denominator);
+    this.numerator /= gcd;
+    this.denominator /= gcd;
+    if (this.denominator < 0) {
+      this.numerator = -this.numerator;
+      this.denominator = -this.denominator;
+    }
   }
 
   public toFloat(precision: number): number {
@@ -53,6 +78,9 @@ export class Fraction {
     const denominator = Number.parseFloat(parts[1].trim());
     if (Number.isNaN(numerator) || Number.isNaN(denominator)) {
       throw new Error(`non-numeric numerator/denominator`);
+    }
+    if (denominator === 0) {
+      throw new Error("denominator must not be zero");
     }
     return new Fraction(numerator, denominator);
   }
